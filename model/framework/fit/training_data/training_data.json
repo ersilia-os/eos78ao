@@ -1,0 +1,40 @@
+{
+  "eos_id": "eos78ao",
+  "slug": "mordred",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "extracted",
+  "caveat": "The descriptors are formulas, but the choice of 1,458 columns and the medians that fill empty values come from DrugBank. A filled value is a DrugBank median, not a property of the molecule. The medians use 11,475 of the 11,915 stored molecules.",
+  "licence_note": "DrugBank gives its full database under CC BY-NC 4.0, for non-commercial use, and only some subsets under CC0. The licence values are copied from the October record and are under review.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "superset",
+  "n_trained": 11475,
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "drugbank-structures",
+      "status": "stored",
+      "dataset_role": "reference-set",
+      "dataset": "DrugBank, every drug with a structure (release not recorded, probably 5.1.12)",
+      "file": "data/drugbank_reference.csv",
+      "n_rows": 11915,
+      "label_type": "none",
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos78ao/blob/989f983c9e38ec26a7c684a8fd1c15dfc23418f2/model/framework/data/drugbank_checked_smiles.csv",
+      "dataset_url": "https://go.drugbank.com/releases/latest",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://go.drugbank.com/releases/latest",
+      "data_license_basis": "database-terms",
+      "reason": "Mordred computes 1,613 two-dimensional descriptors. The 155 that were empty for more than half of these molecules are removed (cols_to_drop.pkl), and the gaps in the other 1,458 are filled with their median (imputer.pkl).",
+      "evidence": "model/framework/code/impute_mordred.py and main.py; cols_to_drop.pkl and imputer.pkl, read without loading them; fit/data/drugbank_mordred.csv in eosvc (sha256 14d14dd7). Its rows follow the order of the stored list: exact mass and the counts of C, N and O agree in every row. The script's rules applied to it give the same 155 columns, and the same 1,458 medians to a relative 1e-9. Origin of the list: ersilia-os/sars-cov-2-chemspace data/drugbank_smiles.csv, commit 8199e09868b94a9714f56ae83913a0f91b0e5876",
+      "confidence": "high",
+      "note": "All 11,915 molecules decided which columns are removed. The medians were computed on 11,475: the script leaves out 440 molecules with more than 20% of the values empty, mostly salts, mixtures and very small molecules. The computed table is at https://eosvc-models-public.s3.amazonaws.com/eos78ao/model/framework/fit/data/drugbank_mordred.csv (332 MB). The release is not recorded. The newest entry is DB18716 and the list was in Git by 25 July 2024, which points to DrugBank 5.1.12 of March 2024 (inferred). The list is the 11,915 of 11,925 DrugBank structures that RDKit can read; 6 rows are repeats. Seven of them, metal complexes, are not in the list of eos9gg2, which is otherwise the same."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest and provenance tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-29"
+  }
+}
